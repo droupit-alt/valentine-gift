@@ -1,0 +1,130 @@
+/* Enhanced animations for Valentine App */
+
+/* Floating hearts */
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-20vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Glowing effect */
+@keyframes glow {
+    0% { box-shadow: 0 0 0 rgba(255, 105, 180, 0.4); }
+    100% { box-shadow: 0 0 60px rgba(255, 105, 180, 0.9); }
+}
+
+/* Pop animation */
+@keyframes pop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Shake animation */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-4px) rotate(-2deg); }
+    40% { transform: translateX(4px) rotate(2deg); }
+    60% { transform: translateX(-3px) rotate(-1deg); }
+    80% { transform: translateX(3px) rotate(1deg); }
+    100% { transform: translateX(0); }
+}
+
+/* NEW: Sparkle effect */
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+/* NEW: Pulse heart */
+@keyframes pulseHeart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* NEW: Typewriter cursor blink */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* NEW: Slide in from bottom */
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* NEW: Flip card */
+@keyframes flipIn {
+    from { transform: rotateY(90deg); }
+    to { transform: rotateY(0deg); }
+}
+
+/* NEW: Countdown number change */
+@keyframes countPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); color: #ec4899; }
+    100% { transform: scale(1); }
+}
+
+/* NEW: Carousel slide */
+@keyframes slideLeft {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* NEW: Star twinkle */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* NEW: Cursor trail fade */
+@keyframes trailFade {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.3); }
+}
+
+/* Animation classes */
+.animate-float { animation: floatUp linear infinite; }
+.animate-glow { animation: glow 1.5s ease-in-out infinite alternate; }
+.animate-pop { animation: pop 0.4s ease; }
+.animate-shake { animation: shake 0.25s ease-in-out; }
+.animate-sparkle { animation: sparkle 1.5s ease-in-out infinite; }
+.animate-pulse-heart { animation: pulseHeart 1s ease-in-out infinite; }
+.animate-blink { animation: blink 1s step-end infinite; }
+.animate-slide-up { animation: slideUp 0.5s ease-out; }
+.animate-flip { animation: flipIn 0.6s ease-out; }
+.animate-count-pulse { animation: countPulse 0.3s ease; }
+.animate-slide-left { animation: slideLeft 0.4s ease-out; }
+.animate-twinkle { animation: twinkle 2s ease-in-out infinite; }
+.animate-trail { animation: trailFade 0.5s ease-out forwards; }
+
+/* Card flip styles */
+.card-flip {
+    perspective: 1000px;
+}
+.card-flip-inner {
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+.card-flip.flipped .card-flip-inner {
+    transform: rotateY(180deg);
+}
+.card-front, .card-back {
+    backface-visibility: hidden;
+}
+.card-back {
+    transform: rotateY(180deg);
+}
+
+/* Handwriting font simulation */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+.font-handwriting {
+    font-family: 'Dancing Script', cursive;
+}
